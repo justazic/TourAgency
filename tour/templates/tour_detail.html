@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ tour.name }} - Batafsil</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #007bff; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .detail-item { margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px dotted #ddd; }
+        .detail-item strong { display: inline-block; width: 180px; color: #555; }
+        .tour-image { max-width: 100%; height: auto; border-radius: 8px; margin-top: 15px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+        .actions { margin-top: 30px; }
+        .actions a { margin-right: 15px; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+        .edit-btn { background-color: #ffc107; color: #333; }
+        .delete-btn { background-color: #dc3545; color: white; }
+        .back-link { display: block; margin-top: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 {{ tour.name }}</h1>
+        
+        {% if tour.image %}
+            <img src="{{ tour.image.url }}" alt="{{ tour.name }}" class="tour-image">
+        {% endif %}
+        
+        <div class="detail-item">
+            <strong>Manzil:</strong> {{ tour.manzil }}
+        </div>
+
+        <div class="detail-item">
+            <strong>Narxi:</strong> ${{ tour.price|floatformat:2 }}
+        </div>
+        
+        <div class="detail-item">
+            <strong>Boshlanish sanasi:</strong> {{ tour.start_date|date:"d.m.Y" }}
+        </div>
+        
+        <div class="detail-item">
+            <strong>Davomiyligi:</strong> 
+            
+            {% if tour.davomiyligi %}
+                {{ tour.davomiyligi }} kun 
+            {% elif object.davomiyligi %}
+                {{ object.davomiyligi }} kun 
+            {% else %}
+                (Kiritilmagan)
+            {% endif %}
+        </div>
+        
+        <div class="detail-item">
+            <strong>Tavsifi:</strong> 
+            <p style="margin-top: 5px;">{{ tour.description|linebreaksbr }}</p>
+        </div>
+        
+        <div class="actions">
+            <a href="{% url 'tour:tour_update' pk=tour.pk %}" class="edit-btn">Tahrirlash</a>
+            <a href="{% url 'tour:tour_delete' pk=tour.pk %}" class="delete-btn">O'chirish</a>
+        </div>
+
+        <a href="{% url 'tour:tour_list' %}" class="back-link">← Ro'yxatga Qaytish</a>
+    </div>
+</body>
+</html>

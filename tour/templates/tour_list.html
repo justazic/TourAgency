@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tur Paketlari Ro'yxati</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 1100px; margin: 30px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #007bff; text-align: center; margin-bottom: 25px; }
+        .add-btn { background-color: #28a745; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none; margin-bottom: 20px; display: inline-block; }
+        .add-btn:hover { background-color: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        thead th { background-color: #007bff; color: white; }
+        tbody tr:hover { background-color: #f1f1f1; }
+        .actions a { margin-right: 10px; text-decoration: none; }
+        .img-thumb { width: 70px; height: 40px; object-fit: cover; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌏 Tur Paketlari Ro'yxati</h1>
+        
+        <a href="{% url 'tour:tour_create' %}" class="add-btn">➕ Yangi Tur Yaratish</a>
+        
+        {% if tours %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Rasm</th>
+                    <th>Nomi</th>
+                    <th>Manzil</th>
+                    <th>Narxi (USD)</th>
+                    <th>Boshlanish Sanasi</th>
+                    <th>Davomiyligi</th> 
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tour in tours %}
+                <tr>
+                    <td>{{ tour.id }}</td>
+                    <td>
+                        {% if tour.image %}
+                            <img src="{{ tour.image.url }}" alt="{{ tour.name }}" class="img-thumb">
+                        {% else %}
+                            [Rasm Yo'q]
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'tour:tour_detail' pk=tour.pk %}">
+                            <strong>{{ tour.name }}</strong>
+                        </a>
+                    </td>
+                    <td>{{ tour.manzil }}</td>
+                    <td>${{ tour.price|floatformat:2 }}</td>
+                    <td>{{ tour.start_date|date:"d.m.Y" }}</td>
+                    <td>
+                        {% if tour.davomiyligi %}
+                            {{ tour.davomiyligi }} kun
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        <a href="{% url 'tour:tour_update' pk=tour.pk %}">Tahrirlash</a> |
+                        <a href="{% url 'tour:tour_delete' pk=tour.pk %}" style="color: red;">O'chirish</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p style="text-align: center; margin-top: 50px;">Hozircha hech qanday tur mavjud emas.</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>

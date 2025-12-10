@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if object %}Turni Tahrirlash{% else %}Yangi Tur Yaratish{% endif %}</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 20px; background-color: #f4f7f6; color: #333; text-align: center; }
+        .container { max-width: 600px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #007bff; margin-bottom: 25px; font-size: 1.8em; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        form p { text-align: left; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        
+        input[type="text"], input[type="number"], input[type="date"], textarea, select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+            margin-top: 5px;
+        }
+        textarea { resize: vertical; min-height: 100px; }
+        
+        .errorlist { 
+            color: #dc3545; 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 5px; 
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        .submit-btn:hover { background-color: #218838; }
+        .back-link { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{% if object %}📝 Turni Tahrirlash{% else %}✨ Yangi Tur Yaratish{% endif %}</h1>
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            
+            {% if form.non_field_errors %}
+                <div class="errorlist" style="margin-bottom: 20px; border: 1px solid #dc3545; padding: 10px; border-radius: 5px;">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <p>
+                    {{ field.label_tag }}
+                    
+                    {{ field }} 
+
+                    {% for error in field.errors %}
+                        <ul class="errorlist">
+                            <li>{{ error }}</li>
+                        </ul>
+                    {% endfor %}
+                    
+                    {% if field.help_text %}
+                        <small style="color: #6c757d;">{{ field.help_text }}</small>
+                    {% endif %}
+                </p>
+            {% endfor %}
+            
+            <button type="submit" class="submit-btn">Saqlash</button>
+        </form>
+        
+        <a href="{% url 'tour:tour_list' %}" class="back-link">← Ro'yxatga Qaytish</a>
+    </div>
+</body>
+</html>

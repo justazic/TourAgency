@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Turni O'chirish</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 20px; background-color: #f4f7f6; color: #333; text-align: center; }
+        .container { max-width: 500px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #dc3545; margin-bottom: 20px; }
+        p { margin-bottom: 25px; font-size: 1.1em; }
+        .confirm-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 15px;
+        }
+        .confirm-btn:hover { background-color: #c82333; }
+        .cancel-link { color: #007bff; text-decoration: none; padding: 10px 20px; border: 1px solid #007bff; border-radius: 5px; }
+        .cancel-link:hover { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ Turni O'chirishni Tasdiqlash</h1>
+        
+        <p>Siz haqiqatan ham "{{ tour.name }}" tur paketini o'chirmoqchimisiz? Bu amalni qaytarib bo'lmaydi.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <button type="submit" class="confirm-btn">Tasdiqlash va O'chirish</button>
+            <a href="{% url 'tour:tour_list' %}" class="cancel-link">Bekor Qilish</a>
+        </form>
+    </div>
+</body>
+</html>
